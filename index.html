@@ -496,7 +496,10 @@
 
   // ===== track CTA (ebook) clicks =====
   document.querySelectorAll('.cta-link').forEach(function(a){
-    a.addEventListener('click', function(){ gtag('event','lead_click'); });
+    a.addEventListener('click', function(){
+      var p = a.closest('.panel');
+      gtag('event','lead_click', { tool: p ? p.id.replace('panel-','') : 'unknown', link_text: a.textContent.trim() });
+    });
   });
 </script>
 </body>
